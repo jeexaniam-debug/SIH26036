@@ -1,8 +1,37 @@
-frontend/node_modules/
-backend/__pycache__/
-backend/**/__pycache__/
-*.pyc
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
 .env
+.env.*
+
+# Backend databases
 backend/*.db
 backend/**/*.db
-storage/
+
+# Frontend dependencies
+frontend/node_modules/
+
+# Build files
+frontend/dist/
+
+# Generated storage
+backend/storage/
+
+# Test/cache files
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
