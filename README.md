@@ -89,7 +89,8 @@ sih26036/
     │   └── styles/
     ├── package.json
     └── vite.config.js   # Proxies /api to the backend
-5. Roles and Permissions
+
+## 5. Roles and Permissions
 Action	Owner	Officer	Admin	Public
 Register instrument	Own organisation	No	No	No
 Create and submit application	Own organisation	No	No	No
@@ -103,7 +104,7 @@ View audit log (read-only)	No	No	Yes	No
 Verify a certificate by QR token	Yes	Yes	Yes	Yes
 Owners only ever see their own organisation's instruments and applications.
 
-6. Verification Workflow
+## 6. Verification Workflow
 Each application moves forward through a fixed state machine. Invalid transitions are rejected.
 
 Plaintext
@@ -120,7 +121,7 @@ Evaluate. The server computes the results. If every test passes, the application
 
 Certify. An admin approves it, which generates the PDF certificate and QR code (CERTIFIED).
 
-7. The OIML R 76 Evaluation Engine
+## 7. The OIML R 76 Evaluation Engine
 The engine lives in backend/app/engines/oiml_r76/ and implements the accuracy-class rules of OIML R 76-1:2006. It is deterministic: the same inputs always give the same result.
 
 Accuracy classes: I (special), II (high), III (medium, e.g. retail and commercial scales), IIII (ordinary).
@@ -144,7 +145,7 @@ Eccentricity (corner load): A load of one third of maximum capacity is placed at
 
 Offline-submitted observations go through the same calculator on the server.
 
-8. Certificates and Public Verification
+## 8. Certificates and Public Verification
 When an admin approves a validated application:
 
 PDF: ReportLab generates a certificate with the applicant details, instrument specifications, a test summary, and the verifying officer.
@@ -157,7 +158,7 @@ Public lookup: GET /api/v1/public/verify/{token} needs no login. It returns the 
 
 An admin can revoke a certificate, for example for a damaged or tampered instrument. A revoked certificate then shows as revoked on public lookup.
 
-9. Offline Inspection Sync
+## 9. Offline Inspection Sync
 Field officers often work without a reliable connection:
 
 The frontend includes an offline inspector simulator (OfflineSimulator.jsx) that queues inspections locally.
@@ -166,7 +167,7 @@ POST /api/v1/sync/offline-inspections accepts batches. Each record carries a uni
 
 Observations from the client are never trusted: the server recalculates every result with OIMLR76Calculator.
 
-10. Admin Console and Audit Log
+## 10. Admin Console and Audit Log
 Dashboard with counts of instruments, pending applications, active inspections, and issued, expired, and revoked certificates.
 
 System-wide view of every application and instrument.
@@ -177,7 +178,7 @@ Certificate revocation.
 
 Audit log of user registrations, status changes, test evaluations, and certificate actions, exposed read-only through GET /api/v1/admin/audit-events. The API provides no way to edit or delete entries.
 
-11. Getting Started
+## 11. Getting Started
 Prerequisites: Python 3.11+ and Node.js 18+.
 
 Backend
@@ -206,7 +207,7 @@ cd frontend
 npm run build      # output in frontend/dist
 Configuration for the database and JWT settings lives in backend/app/core/. Change the JWT secret before using the system anywhere other than a local demo.
 
-12. Demo Accounts
+## 12. Demo Accounts
 seed_data.py creates these accounts for local testing only:
 
 Role	Email	Password
@@ -215,7 +216,7 @@ Officer	officer@demo.com	demo123
 Admin	admin@demo.com	demo123
 Remove or change them before any real deployment.
 
-13. Testing
+## 13. Testing
 Bash
 cd backend
 python -m pytest tests/ -v
@@ -229,7 +230,8 @@ test_phase4_officer_flow.py	8	MPE calculations, zero, repeatability and corner-l
 test_phase5_certificates.py	13	Token generation, QR embedding, public verification
 test_phase6_admin.py	16	KPIs, role management, audit logging
 test_phase7_hardening_sync.py	9	Offline sync idempotency, input validation
-14. Known Limitations
+
+## 14. Known Limitations
 Certificate tokens are not digital signatures. Authenticity is checked by looking the random token up in the database. Anyone who can alter the database could alter a record. Signing certificates (for example with a private key) is the natural next step.
 
 The audit log is protected at the application level. The API offers no edit or delete, but the database itself does not enforce immutability.
@@ -240,7 +242,7 @@ SQLite is used for development, testing, and the demo. A multi-user deployment w
 
 Demo data and credentials are for local testing only.
 
-15. Author
+## 15. Author
 Jeevanantham S
 
 GitHub: jeexaniam-debug · LinkedIn: jeevananthams7
